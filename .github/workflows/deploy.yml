@@ -22,6 +22,7 @@ jobs:
         run: |
           DIR=$(dirname "$(find . -name package.json -not -path '*/node_modules/*' | head -n 1)")
           cd "$DIR"
+          rm -rf node_modules dist
           npm install
           npm run build
           mv dist "$GITHUB_WORKSPACE/_sitio"
